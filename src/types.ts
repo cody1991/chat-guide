@@ -38,7 +38,7 @@ export type FontSizeOption = 'sm' | 'md' | 'lg';
 
 export interface ChatScenario {
   id: number;
-  cat: 'icebreak' | 'daily' | 'boundary' | 'offline';
+  cat: 'icebreak' | 'daily' | 'boundary' | 'offline' | 'advance';
   catLabel: string;
   title: string;
   prompt: string;

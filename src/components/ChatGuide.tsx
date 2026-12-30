@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { PRACTICE_ITEMS, SCENARIOS } from '../data/chatGuideData';
 
-const TABS = [
-  { id: 'all', label: '全部 (14)' },
-  { id: 'icebreak', label: 'App 开场破冰 (3)' },
-  { id: 'daily', label: '日常聊天防冷场 (5)' },
-  { id: 'boundary', label: '坦诚聊自己与边界 (3)' },
-  { id: 'offline', label: '过渡到线下见面 (3)' },
+const TAB_DEFS = [
+  { id: 'all', label: '全部' },
+  { id: 'icebreak', label: 'App 开场破冰' },
+  { id: 'daily', label: '日常聊天防冷场' },
+  { id: 'boundary', label: '坦诚聊自己与边界' },
+  { id: 'offline', label: '过渡到线下见面' },
+  { id: 'advance', label: '关系推进与相处' },
 ] as const;
 
 export default function ChatGuide() {
@@ -18,6 +19,15 @@ export default function ChatGuide() {
   const [draftReply, setDraftReply] = useState('');
   const [checks, setChecks] = useState([false, false, false]);
   const [showRef, setShowRef] = useState(false);
+
+  const tabsWithCounts = useMemo(
+    () =>
+      TAB_DEFS.map((t) => ({
+        ...t,
+        count: t.id === 'all' ? SCENARIOS.length : SCENARIOS.filter((s) => s.cat === t.id).length,
+      })),
+    []
+  );
 
   const filteredScenarios = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -129,20 +139,20 @@ export default function ChatGuide() {
 
       <section className="guide-section">
         <div className="section-num">03 / SCENARIO LIBRARY</div>
-        <h2>14 个真实 1 对 1 场景对照库</h2>
+        <h2>{SCENARIOS.length} 个真实 1 对 1 场景对照库</h2>
         <p className="section-desc">
           全部按你的真实处境编写（务实、偏安静、无油腻套路、无刻意讨好）。你可以按阶段筛选，或搜关键词直接对照。
         </p>
 
         <div className="tabs" role="tablist" aria-label="场景分类">
-          {TABS.map((tab) => (
+          {tabsWithCounts.map((tab) => (
             <button
               key={tab.id}
               type="button"
               className={`tab-btn ${activeCat === tab.id ? 'active' : ''}`}
               onClick={() => setActiveCat(tab.id)}
             >
-              {tab.label}
+              {tab.label} ({tab.count})
             </button>
           ))}
         </div>
@@ -269,6 +279,18 @@ export default function ChatGuide() {
               onClick={() => switchPractice(practiceIdx + 1)}
             >
               下一题
+            </button>
+            <button
+              type="button"
+              className="tool-btn"
+              onClick={() => {
+                if (PRACTICE_ITEMS.length <= 1) return;
+                let rand = Math.floor(Math.random() * PRACTICE_ITEMS.length);
+                if (rand === practiceIdx) rand = (rand + 1) % PRACTICE_ITEMS.length;
+                switchPractice(rand);
+              }}
+            >
+              随机一题
             </button>
           </div>
 
