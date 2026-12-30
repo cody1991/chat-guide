@@ -9,7 +9,7 @@ export default function App() {
       <header className="app-topbar">
         <div className="app-brand">
           <span className="app-brand-dot" />
-          <span>suikou</span>
+          <span>Chat Guide</span>
           <span className="brand-sub" style={{ fontWeight: 400, color: '#76808A', fontSize: 13 }}>
             个人阅读与沟通手册
           </span>
