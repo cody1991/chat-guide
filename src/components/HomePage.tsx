@@ -114,7 +114,38 @@ export default function HomePage() {
       </section>
 
       <section className="guide-section">
-        <div className="section-num">03 / QUICK ENTRY</div>
+        <div className="section-num">03 / FIRST DATE PLAYBOOK</div>
+        <h2>第一次见面实战模板（深圳）</h2>
+        <p className="section-desc">
+          低压力、不尴尬、时间完全可控。12 月到 2 月是深圳一年里最适合散步的季节，照着这个轻节奏走就行。
+        </p>
+        <div className="principles-grid">
+          <div className="principle-card">
+            <div className="principle-tag">黄金结构</div>
+            <h3>下午 3 点喝咖啡 + 可选散步</h3>
+            <p>
+              先约 1 小时喝咖啡，聊得一般就礼貌告别；聊得舒服就顺势“外面天气挺好，附近走走”，并排散步比面对面大眼瞪小眼轻松十倍。避开看电影、排队网红店、吃相狼狈的菜。
+            </p>
+          </div>
+          <div className="principle-card">
+            <div className="principle-tag">深圳 3 个安静片区</div>
+            <h3>自带“咖啡 + 散步”动线</h3>
+            <p>
+              南山·华侨城 OCT 创意园（独立咖啡 + 慢逛看展）；深圳湾万象城 / 人才公园（咖啡 + 海滨栈道散步）；福田·深业上城（三楼小镇咖啡 + 莲花山 / 笔架山公园）。
+            </p>
+          </div>
+          <div className="principle-card">
+            <div className="principle-tag">当天 4 个加分细节</div>
+            <h3>稳重松弛、见好就收</h3>
+            <p>
+              提前 10 分钟到并选安静位；外在干净利落即可；前 3 分钟坦诚破冰（“好久没这样喝咖啡还有点小紧张”）；聊到 1.5–2 小时气氛正好时主动温和收尾，送至地铁口。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="guide-section">
+        <div className="section-num">04 / QUICK ENTRY</div>
         <h2>按场景直接查阅（共 {ALL_SCENARIOS.length} 条）</h2>
         <p className="section-desc">
           每个分类 100 条真实 1 对 1 场景对照，点击直接进入独立页面筛选和搜索。
