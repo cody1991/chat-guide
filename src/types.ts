@@ -46,10 +46,3 @@ export interface ChatScenario {
   good: string[];
   note: string;
 }
-
-export interface PracticeItem {
-  context: string;
-  prompt: string;
-  ref: string;
-  tip: string;
-}

@@ -67,6 +67,7 @@ textarea {
   font-size: 15.5px;
   color: var(--ink);
   white-space: nowrap;
+  text-decoration: none;
 }
 
 .app-brand-dot {
@@ -730,6 +731,89 @@ textarea {
   padding: 36px 20px 80px;
 }
 
+.scenarios-page {
+  padding-top: 8px;
+}
+
+.home-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.home-cta-btn {
+  text-decoration: none;
+  padding: 8px 16px;
+  font-size: 13.5px;
+}
+
+.book-action {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.home-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.home-inline-link:hover {
+  text-decoration: underline;
+}
+
+.home-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.home-cat-card {
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.home-cat-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.home-cat-card.all {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.home-cat-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-cat-count {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.home-cat-card.all .home-cat-count {
+  color: var(--accent);
+}
+
 .guide-hero {
   padding-bottom: 24px;
   border-bottom: 1px solid var(--border);
@@ -765,6 +849,7 @@ textarea {
 
 .guide-section {
   margin-bottom: 44px;
+  scroll-margin-top: 72px;
 }
 
 .section-num {
@@ -966,6 +1051,58 @@ textarea {
   border-radius: var(--radius);
   padding: 20px;
   box-shadow: var(--shadow);
+  content-visibility: auto;
+  contain-intrinsic-size: 260px;
+}
+
+.scenario-card.bookmarked {
+  border-left: 3px solid var(--amber);
+  background: #FFFCF7;
+}
+
+.scenario-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scenario-bookmark-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #C7C3B9;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+
+.scenario-bookmark-btn:hover,
+.scenario-bookmark-btn.active {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.guide-sticky-controls {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 25;
+  background: rgba(250, 249, 246, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 12px 4px 10px;
+  margin: 0 -4px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.guide-sticky-controls .search-row {
+  margin-bottom: 0;
+}
+
+.guide-toolbar {
+  flex-wrap: wrap;
 }
 
 .scenario-top {
@@ -1233,7 +1370,8 @@ textarea {
 
   .books-grid,
   .principles-grid,
-  .compare-grid {
+  .compare-grid,
+  .home-cat-grid {
     grid-template-columns: 1fr;
   }
 
