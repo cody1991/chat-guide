@@ -623,15 +623,6 @@ textarea {
   color: var(--amber);
 }
 
-.para-id-tag {
-  position: absolute;
-  bottom: 8px;
-  right: 12px;
-  font-size: 10.5px;
-  color: #C5C0B6;
-  user-select: none;
-}
-
 /* Chapter Footer Nav */
 .chapter-footer {
   margin-top: 36px;

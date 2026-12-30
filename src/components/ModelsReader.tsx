@@ -380,21 +380,18 @@ export default function ModelsReader() {
                     )}
 
                     {!isHeading && (
-                      <>
-                        <button
-                          type="button"
-                          className="bookmark-btn"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            toggleBookmark(p.id);
-                          }}
-                          title={isBookmarked ? '取消收藏' : '收藏这段'}
-                          aria-label={isBookmarked ? '取消收藏' : '收藏这段'}
-                        >
-                          <Bookmark size={14} fill={isBookmarked ? 'currentColor' : 'none'} />
-                        </button>
-                        <span className="para-id-tag">{p.id}</span>
-                      </>
+                      <button
+                        type="button"
+                        className="bookmark-btn"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleBookmark(p.id);
+                        }}
+                        title={isBookmarked ? '取消收藏' : '收藏这段'}
+                        aria-label={isBookmarked ? '取消收藏' : '收藏这段'}
+                      >
+                        <Bookmark size={14} fill={isBookmarked ? 'currentColor' : 'none'} />
+                      </button>
                     )}
                   </article>
                 );
