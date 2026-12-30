@@ -36,12 +36,6 @@ export interface TranslationData {
 export type ReadingLayout = 'side-by-side' | 'stacked' | 'en-only';
 export type FontSizeOption = 'sm' | 'md' | 'lg';
 
-export interface ApiSettings {
-  baseUrl: string;
-  apiKey: string;
-  model: string;
-}
-
 export interface ChatScenario {
   id: number;
   cat: 'icebreak' | 'daily' | 'boundary' | 'offline';
